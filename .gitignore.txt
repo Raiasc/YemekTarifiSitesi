@@ -1,0 +1,16 @@
+# Build dosyaları
+/[Bb]in/
+/[Oo]j/
+/packages/
+
+# Visual Studio ayarları
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Veritabanı ve yerel dosyalar
+*.mdf
+*.ldf
+*.db

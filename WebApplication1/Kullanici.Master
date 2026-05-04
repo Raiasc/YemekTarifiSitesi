@@ -1,0 +1,211 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Kullanici.Master.cs" Inherits="WebApplication1.Kullanici" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yemek Tarifleri</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style type="text/css">
+        /* Temel Ayarlar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            /* Yatay kaymayı engellemek için */
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Ana Kapsayıcı: Sabit margin yerine ortalayan yapı */
+        .container {
+            width: 95%;
+            max-width: 700px; /* Senin orijinal genişliğin */
+            margin: 0 auto; /* Sayfayı ortalar */
+        }
+
+        .header-box {
+            height: 115px;
+            background-color: orange;
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .nav-box {
+            background-color: #fff;
+            margin-top: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        /* Menü Tablosunu Mobilde Esnek Yapalım */
+        .nav-table {
+            width: 100%;
+            font-weight: bold;
+            border-collapse: collapse;
+        }
+
+        .nav-table td {
+            padding: 10px 5px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* İçerik Alanı Düzeni */
+        .main-wrapper {
+            display: flex;
+            flex-wrap: wrap; /* Sığmazsa alt alta atar */
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .main-content {
+            flex: 1; /* Kalan boşluğu doldurur */
+            min-width: 300px; /* Mobilde çok daralmasın */
+            background-color: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .footer {
+            background-color: #4CAF50;
+            margin-top: 20px;
+            padding: 15px 0;
+            text-align: center;
+            color: white;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        /* Kategori Stilleri */
+        .kategori-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #fff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .kategori-item:hover {
+            background-color: #f9f9f9;
+            padding-left: 20px;
+            border-left: 5px solid #ffcc00;
+        }
+
+        .kategori-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 15px;
+            display: block;
+            width: 100%;
+        }
+
+        .kategori-badge {
+            background-color: #eee;
+            color: #555;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* MOBİL DÜZENLEMELER */
+        @media screen and (max-width: 768px) {
+            .header-box h1 { font-size: 24px; }
+            .header-box img { height: 60px; }
+            
+            .nav-table tr {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .sidebar {
+                width: 100%; /* Mobilde kategoriler en üste veya en alta geçer */
+            }
+
+            .main-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="container">
+            
+            <div class="header-box">
+                <img src="Images/Gemini_Generated_Image_xji8vzxji8vzxji8.png" alt="Logo" style="height: 80px; width: auto; border-radius: 50%;" />
+                <h1 style="color: white; font-weight: bold; margin: 0;">Yemek Tarifleri</h1>
+            </div>
+
+            <div class="nav-box">
+                <table class="nav-table">
+                    <tr>
+                        <td><a href="Anasayfa.aspx" style="text-decoration: none; color: #555;">ANASAYFA</a></td>
+                        <td id="menuTarifOner" runat="server"><a href="TarifOner.aspx" style="text-decoration: none; color: #555;">TARİF ÖNER</a></td>
+                        <td><a href="GununYemegi.aspx" style="text-decoration: none; color: #555;">GÜNÜN YEMEĞİ</a></td>
+                        <td><a href="Hakkimizda.aspx" style="text-decoration: none; color: #555;">HAKKIMIZDA</a></td>
+                        <td><a href="Iletisim.aspx" style="text-decoration: none; color: #555;">İLETİŞİM</a></td>
+                        <td id="menuProfil" runat="server"><a href="KProfil.aspx" style="text-decoration: none; color: #555;">PROFİL</a></td>
+                        <td id="menuCikis" runat="server"><a href="LoginPage.aspx" style="color: #e74c3c; text-decoration: none;">🚪 Çıkış</a></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="main-wrapper">
+                <div class="sidebar">
+                    <div style="background-color: orange; color: white; font-weight: bold; font-size: 16px; text-align: center; padding: 10px 0; border-radius: 5px 5px 0 0;">
+                        KATEGORİLER
+                    </div>
+                    <asp:DataList ID="DataList1" runat="server" Width="100%">
+                        <ItemTemplate>
+                            <div class="kategori-item">
+                                <a class="kategori-link" href="KategoriDetay.aspx?kategoriID=<%# Eval("kategoriID") %>">
+                                    <asp:Label ID="Label1" runat="server" Text='<%# Eval("kategoriAd") %>'></asp:Label>
+                                </a>
+                                <span class="kategori-badge">
+                                    <asp:Label ID="Label2" runat="server" Text='<%# Eval("kategoriAdet") %>'></asp:Label>
+                                </span>
+                            </div>
+                        </ItemTemplate>
+                    </asp:DataList>
+                </div>
+
+                <div class="main-content">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div style="margin-bottom: 5px;">Yemek Tarifleri &copy; 2026</div>
+                <div style="font-size: 11px; color: #e8f5e9;">Lezzetin Dijital Adresi</div>
+            </footer>
+
+        </div>
+    </form>
+</body>
+</html>

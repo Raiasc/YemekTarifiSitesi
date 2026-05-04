@@ -1,0 +1,192 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminMaster.master.cs" Inherits="WebApplication1.AdminMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yemek Tarifleri | Admin Paneli</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        body {
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Ana Kapsayıcı */
+        .admin-container {
+            width: 95%;
+            max-width: 1100px; /* Panel genişliği biraz daha ferah olsun */
+            margin: 20px auto;
+        }
+
+        /* Üst Başlık */
+        .admin-header {
+            height: 120px;
+            background-color: #ff8c00;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Panel Düzeni (Yan Menü + İçerik) */
+        .admin-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Yan Menü Tasarımı */
+        .admin-menu-container {
+            width: 250px; 
+            background-color: #ffffff; 
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .menu-baslik {
+            background: linear-gradient(135deg, #663399 0%, #4b0082 100%);
+            color: white;
+            font-weight: bold; 
+            font-size: 18px; 
+            text-align: center; 
+            padding: 15px 0; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .admin-menu-tablo {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-menu-tablo td {
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .menu-link {
+            text-decoration: none; 
+            color: #444; 
+            display: block; 
+            padding: 12px 20px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-link:hover {
+            background-color: #fff5e6;
+            color: #ff8c00;
+            padding-left: 30px;
+            border-left: 4px solid #ff8c00;
+        }
+
+        /* İçerik Alanı */
+        .content-container {
+            flex: 1; /* Kalan tüm alanı kapla */
+            min-width: 320px; 
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            box-sizing: border-box;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 20px; 
+            width: 100%; 
+            background: linear-gradient(to right, #663399, #ff8c00); 
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* MOBİL DÜZENLEMELER */
+        @media screen and (max-width: 768px) {
+            .admin-header {
+                font-size: 20px;
+                height: 80px;
+            }
+
+            .admin-menu-container {
+                width: 100%; /* Mobilde menü en üste çıkar */
+            }
+
+            .content-container {
+                width: 100%;
+            }
+
+            .admin-menu-tablo td {
+                display: inline-block;
+                width: 50%; /* Mobilde menü elemanlarını yan yana 2'li dizebilirsin */
+                box-sizing: border-box;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .admin-menu-tablo td {
+                width: 100%; /* Çok küçük ekranda tam genişlik */
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="admin-container">
+            
+            <div class="admin-header">
+                ADMİN YÖNETİM PANELİ
+            </div>
+
+            <div class="admin-wrapper">
+                <div class="admin-menu-container">
+                    <div class="menu-baslik">Menüler</div>
+                    <table class="admin-menu-tablo">
+                        <tr><td><a href="KategoriAdmin.aspx" class="menu-link">📂 Kategoriler</a></td></tr>
+                        <tr><td><a href="YemekEkleAdmin.aspx" class="menu-link">🍲 Yemekler</a></td></tr>
+                        <tr><td><a href="Yorumlar.aspx" class="menu-link">💬 Yorumlar</a></td></tr>
+                        <tr><td><a href="Mesajlar.aspx" class="menu-link">✉️ Mesajlar</a></td></tr>
+                        <tr><td><a href="GununYemegiAdmin.aspx" class="menu-link">⭐ Günün Yemeği</a></td></tr>
+                        <tr><td><a href="Tarifler.aspx" class="menu-link">💡 Öneriler</a></td></tr>
+                        <tr><td><a href="HakkimizdaAdmin.aspx" class="menu-link">ℹ️ Hakkımızda</a></td></tr>
+                        <tr><td><a href="KullanicilariDuzenle.aspx" class="menu-link">👥 Kullanıcılar</a></td></tr>
+                        <tr><td><a href="LoginPage.aspx" class="menu-link" style="color: #e74c3c;">🚪 Çıkış Yap</a></td></tr>
+                    </table>
+                </div>
+
+                <div class="content-container">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+
+            <footer class="footer">
+                Admin Paneli Kontrol Merkezi &copy; 2026
+            </footer>
+
+        </div>
+    </form>
+</body>
+</html>
