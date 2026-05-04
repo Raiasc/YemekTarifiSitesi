@@ -53,8 +53,8 @@ namespace WebApplication1
                 }
 
                 // 5. E-Posta Gönder
-                string fromEmail = "deneme1mail1.1@gmail.com";
-                string fromPassword = "sqel blus nxym goqa";
+                string fromEmail = "denememai@gmail.com";
+                string fromPassword = "**** **** **** ****";
 
                 using (SmtpClient sc = new SmtpClient("smtp.gmail.com", 587))
                 {
