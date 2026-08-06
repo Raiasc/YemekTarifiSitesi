@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
@@ -53,8 +53,11 @@ namespace WebApplication1
                 }
 
                 // 5. E-Posta Gönder
-                string fromEmail = "denememai@gmail.com";
-                string fromPassword = "**** **** **** ****";
+                string fromEmail = Environment.GetEnvironmentVariable("YEMEKTARIFI_SMTP_EMAIL");
+                string fromPassword = Environment.GetEnvironmentVariable("YEMEKTARIFI_SMTP_PASSWORD");
+
+                if (string.IsNullOrWhiteSpace(fromEmail) || string.IsNullOrWhiteSpace(fromPassword))
+                    throw new InvalidOperationException("SMTP ortam değişkenleri tanımlanmalıdır.");
 
                 using (SmtpClient sc = new SmtpClient("smtp.gmail.com", 587))
                 {

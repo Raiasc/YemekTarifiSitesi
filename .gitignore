@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Yerel sırlar ve yayın dönüşümleri
+.env
+.env.*
+!.env.example
+*.local.config
